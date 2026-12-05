@@ -1,156 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GLOKA LOADER</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: radial-gradient(circle at top, #1a102b, #09070f 60%);
-  color: white;
-  font-family: Arial, sans-serif;
-}
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 30px;
-  border-bottom: 1px solid #292033;
-  background: rgba(15, 11, 24, 0.85);
-}
-.logo {
-  color: #b77aff;
-  font-size: 22px;
-  font-weight: bold;
-}
-main {
-  max-width: 900px;
-  margin: 35px auto;
-  padding: 20px;
-}
-.panel {
-  background: #17121f;
-  border: 1px solid #39264d;
-  border-radius: 14px;
-  padding: 22px;
-  margin-top: 20px;
-  box-shadow: 0 0 20px rgba(183, 122, 255, 0.08);
-}
-.status { color: #5dff9e; font-weight: bold; }
-.btn {
-  display: inline-block;
-  background: #8f4dff;
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: bold;
-  margin-right: 8px;
-  margin-top: 8px;
-  text-decoration: none;
-}
-.btn:hover { background: #a56eff; }
-.btn-outline {
-  background: transparent;
-  border: 1px solid #8f4dff;
-}
-input {
-  width: 100%;
-  max-width: 280px;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #4a3366;
-  background: #0e0b14;
-  color: white;
-  margin-right: 8px;
-}
-.script-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #110d18;
-  border: 1px solid #2c1e3d;
-  border-radius: 10px;
-  padding: 14px;
-  margin-top: 12px;
-  flex-wrap: wrap;
-}
-.msg { color: #b77aff; margin-top: 10px; font-size: 14px; }
-footer {
-  text-align: center;
-  color: #777;
-  padding: 30px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GLOKA AI</title>
+  <style>
+    :root { --bg:#08090d; --panel:#111219; --panel2:#17181f; --line:#262832; --accent:#b487ff; --text:#f4f3f7; --muted:#9d9dab; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Inter,Arial,sans-serif; }
+    .app { min-height:100vh; display:grid; grid-template-columns:260px 1fr; }
+    aside { border-right:1px solid var(--line); background:#0d0e13; padding:20px 12px; }
+    .brand { height:52px; display:flex; align-items:center; gap:10px; padding:0 10px; font-weight:800; font-size:18px; }
+    .brand-mark { width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#9e66ff,#cf9cff);display:grid;place-items:center; }
+    .section-label { color:#656671;font-size:11px;text-transform:uppercase;letter-spacing:.12em;padding:16px 12px 8px; }
+    .tool { width:100%; border:0; background:transparent; color:#aaaab5; display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:8px; cursor:pointer; text-align:left; }
+    .tool:hover,.tool.active { background:#181922;color:white; }
+    .tool.active { box-shadow:inset 3px 0 var(--accent); }
+    main { display:grid; grid-template-rows:64px 1fr; }
+    header { border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 28px; }
+    .status { color:#75e4a3;font-size:13px; }.status:before{content:'●';margin-right:7px}
+    .workspace { max-width:920px; width:100%; margin:0 auto; padding:38px 28px; }
+    h1 { font-size:31px;margin:0 0 8px }.subtitle{color:var(--muted);margin:0 0 28px}
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    textarea { width:100%; min-height:220px; resize:vertical; background:#0b0c10; color:white; border:1px solid #30313c; border-radius:10px; padding:15px; outline:none; line-height:1.5; }
+    textarea:focus { border-color:#8062bd; }
+    .row { display:flex; gap:10px; align-items:center; margin-top:12px; }
+    .btn { border:0;border-radius8px;padding:11px 16px;background:#9a67eb;color:white;font-weight:700;cursor:pointer;border-radius:8px; }
+    .btn.secondary { background:#242630;color:#ddd }
+    .output { margin-top:16px; display:none; }.output.show{display:block}.output pre{white-space:pre-wrap;margin:0;font-family:inherit;line-height:1.6;color:#dcdbe2}
+    @media(max-width:760px){.app{grid-template-columns:80px 1fr}.tool span{display:none}.tool{justify-content:center}.section-label{font-size:0}.brand-text{display:none}.workspace{padding:28px 18px}}
+  </style>
 </head>
 <body>
-
-<header>
-  <div class="logo">⚡ GLOKA LOADER</div>
-  <span class="status">● Online v1.0</span>
-</header>
-
-<main>
-  <h1>Welcome to GLOKA</h1>
-  <p>Your script project management dashboard.</p>
-
-  <!-- Key Box -->
-  <section class="panel">
-    <h2>🔑 Access Key</h2>
-    <input id="keyInput" type="password" placeholder="Enter your access key">
-    <button class="btn" onclick="checkKey()">Unlock</button>
-    <p id="keyMsg" class="msg"></p>
-  </section>
-
-  <!-- Key instructions -->
-  <section class="panel">
-    <h2>❓ How to Get a Key</h2>
-    <p>Join our Discord server to find out how to get your access key.</p>
-    <a class="btn" href="https://discord.gg/strikeduels" target="_blank" rel="noopener noreferrer">Get a Key on Discord</a>
-  </section>
-
-  <!-- Script List -->
-  <section class="panel">
-    <h2>📂 Authorized Projects</h2>
-
-    <div class="script-card">
-      <div>
-        <strong>Core Utility Script</strong>
-        <p style="margin:4px 0;color:#aaa;font-size:13px;">Version 1.0 • Ready</p>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="brand-mark">G</div><span class="brand-text">GLOKA AI</span></div>
+    <div class="section-label">AI Tools</div>
+    <button class="tool active" data-tool="writer"><b>✎</b><span>AI Writer</span></button>
+    <button class="tool" data-tool="code"><b>⌘</b><span>Code Assistant</span></button>
+    <button class="tool" data-tool="file"><b>▧</b><span>File Analyzer</span></button>
+    <button class="tool" data-tool="image"><b>▧</b><span>Image Generator</span></button>
+    <button class="tool" data-tool="translator"><b>文</b><span>Translator</span></button>
+    <button class="tool" data-tool="summarizer"><b>≡</b><span>Summarizer</span></button>
+  </aside>
+  <main>
+    <header><strong id="pageTitle">AI Writer</strong><span class="status">Online</span></header>
+    <div class="workspace">
+      <h1 id="heading">AI Writer</h1>
+      <p class="subtitle" id="subtitle">Create polished text in seconds.</p>
+      <div class="panel">
+        <textarea id="prompt" placeholder="Describe what you want to create..."></textarea>
+        <div class="row"><button class="btn" id="generate">Generate</button><button class="btn secondary" id="clear">Clear</button></div>
+        <div class="output panel" id="output"><pre id="result"></pre></div>
       </div>
-      <button class="btn" onclick="copyText('-- Core Utility v1.0\nprint(\"Loaded Core\")')">Copy</button>
     </div>
-
-    <div class="script-card">
-      <div>
-        <strong>UI Manager Module</strong>
-        <p style="margin:4px 0;color:#aaa;font-size:13px;">Version 1.2 • Ready</p>
-      </div>
-      <button class="btn" onclick="copyText('-- UI Manager v1.2\nprint(\"Loaded UI\")')">Copy</button>
-    </div>
-  </section>
-</main>
-
-<footer>GLOKA © 2026</footer>
-
+  </main>
+</div>
 <script>
-function copyText(text) {
-  navigator.clipboard.writeText(text);
-}
-
-function checkKey() {
-  const key = document.getElementById("keyInput").value.trim();
-  const msg = document.getElementById("keyMsg");
-  if (key === "GLOKA") {
-    msg.innerText = "✅ Access Granted!";
-  } else {
-    msg.innerText = "❌ Invalid Key";
-  }
-}
+const names={writer:'AI Writer',code:'Code Assistant',file:'File Analyzer',image:'Image Generator',translator:'Translator',summarizer:'Summarizer'};
+const placeholders={writer:'Describe what you want to create...',code:'Ask for code or explain an error...',file:'Describe the file content you want analyzed...',image:'Describe the image you want to generate...',translator:'Enter text and the target language...',summarizer:'Paste the text you want summarized...'};
+let tool='writer';
+document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{document.querySelector('.tool.active').classList.remove('active');b.classList.add('active');tool=b.dataset.tool;pageTitle.textContent=names[tool];heading.textContent=names[tool];prompt.placeholder=placeholders[tool];output.classList.remove('show')});
+clear.onclick=()=>{prompt.value='';prompt.focus();output.classList.remove('show')};
+generate.onclick=async()=>{if(!prompt.value.trim())return prompt.focus();generate.disabled=true;generate.textContent='Generating...';try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool,prompt:prompt.value})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Request failed');result.textContent=d.text;output.classList.add('show')}catch(e){result.textContent='Error: '+e.message;output.classList.add('show')}finally{generate.disabled=false;generate.textContent='Generate'}};
 </script>
-
 </body>
 </html>
