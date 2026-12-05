@@ -40,6 +40,7 @@ main {
 }
 .status { color: #5dff9e; font-weight: bold; }
 .btn {
+  display: inline-block;
   background: #8f4dff;
   color: white;
   border: none;
@@ -49,6 +50,7 @@ main {
   font-weight: bold;
   margin-right: 8px;
   margin-top: 8px;
+  text-decoration: none;
 }
 .btn:hover { background: #a56eff; }
 .btn-outline {
@@ -98,17 +100,16 @@ footer {
   <!-- Key Box -->
   <section class="panel">
     <h2>🔑 Access Key</h2>
-    <input id="keyInput" type="password" placeholder="Enter key (Demo: GLOKA)">
+    <input id="keyInput" type="password" placeholder="Enter your access key">
     <button class="btn" onclick="checkKey()">Unlock</button>
     <p id="keyMsg" class="msg"></p>
   </section>
 
-  <!-- Quick Actions -->
+  <!-- Key instructions -->
   <section class="panel">
-    <h2>🚀 Quick Actions</h2>
-    <button class="btn" onclick="copyText('print(\"GLOKA Loader Ready\")')">Copy Loader</button>
-    <button class="btn btn-outline" onclick="window.open('https://github.com','_blank')">GitHub</button>
-    <p id="copyMsg" class="msg"></p>
+    <h2>❓ How to Get a Key</h2>
+    <p>Join our Discord server to find out how to get your access key.</p>
+    <a class="btn" href="https://discord.gg/strikeduels" target="_blank" rel="noopener noreferrer">Get a Key on Discord</a>
   </section>
 
   <!-- Script List -->
@@ -138,7 +139,6 @@ footer {
 <script>
 function copyText(text) {
   navigator.clipboard.writeText(text);
-  document.getElementById("copyMsg").innerText = "✅ Copied to clipboard!";
 }
 
 function checkKey() {
@@ -147,7 +147,7 @@ function checkKey() {
   if (key === "GLOKA") {
     msg.innerText = "✅ Access Granted!";
   } else {
-    msg.innerText = "❌ Invalid Key (Try: GLOKA)";
+    msg.innerText = "❌ Invalid Key";
   }
 }
 </script>
