@@ -5,35 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GLOKA LOADER</title>
 <style>
-{ box-sizing: border-box; }
+* { box-sizing: border-box; }
 body {
   margin: 0;
-  background: #09070f;
+  background: radial-gradient(circle at top, #1a102b, #09070f 60%);
   color: white;
   font-family: Arial, sans-serif;
 }
 header {
-  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
   border-bottom: 1px solid #292033;
+  background: rgba(15, 11, 24, 0.85);
+}
+.logo {
   color: #b77aff;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: bold;
 }
 main {
-  max-width: 850px;
-  margin: 50px auto;
+  max-width: 900px;
+  margin: 35px auto;
   padding: 20px;
 }
-h1 { font-size: 36px; }
-p { color: #aaa; }
 .panel {
   background: #17121f;
   border: 1px solid #39264d;
   border-radius: 14px;
-  padding: 25px;
-  margin-top: 25px;
+  padding: 22px;
+  margin-top: 20px;
+  box-shadow: 0 0 20px rgba(183, 122, 255, 0.08);
 }
-.status { color: #a879ff; }
+.status { color: #5dff9e; font-weight: bold; }
+.btn {
+  background: #8f4dff;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-right: 8px;
+  margin-top: 8px;
+}
+.btn:hover { background: #a56eff; }
+.btn-outline {
+  background: transparent;
+  border: 1px solid #8f4dff;
+}
+input {
+  width: 100%;
+  max-width: 280px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #4a3366;
+  background: #0e0b14;
+  color: white;
+  margin-right: 8px;
+}
+.script-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #110d18;
+  border: 1px solid #2c1e3d;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.msg { color: #b77aff; margin-top: 10px; font-size: 14px; }
 footer {
   text-align: center;
   color: #777;
@@ -42,24 +85,72 @@ footer {
 </style>
 </head>
 <body>
-<header>GLOKA LOADER</header>
+
+<header>
+  <div class="logo">⚡ GLOKA LOADER</div>
+  <span class="status">● Online v1.0</span>
+</header>
+
 <main>
   <h1>Welcome to GLOKA</h1>
   <p>Your script project management dashboard.</p>
 
+  <!-- Key Box -->
   <section class="panel">
-    <h2>System Status</h2>
-    <p class="status">● Dashboard Online</p>
-    <p>Platform: GLOKA</p>
-    <p>Version: 1.0.0</p>
+    <h2>🔑 Access Key</h2>
+    <input id="keyInput" type="password" placeholder="Enter key (Demo: GLOKA)">
+    <button class="btn" onclick="checkKey()">Unlock</button>
+    <p id="keyMsg" class="msg"></p>
   </section>
 
+  <!-- Quick Actions -->
   <section class="panel">
-    <h2>Project Information</h2>
-    <p>Manage your own authorized Lua projects.</p>
-    <p>Dashboard version: 1.0</p>
+    <h2>🚀 Quick Actions</h2>
+    <button class="btn" onclick="copyText('print(\"GLOKA Loader Ready\")')">Copy Loader</button>
+    <button class="btn btn-outline" onclick="window.open('https://github.com','_blank')">GitHub</button>
+    <p id="copyMsg" class="msg"></p>
+  </section>
+
+  <!-- Script List -->
+  <section class="panel">
+    <h2>📂 Authorized Projects</h2>
+
+    <div class="script-card">
+      <div>
+        <strong>Core Utility Script</strong>
+        <p style="margin:4px 0;color:#aaa;font-size:13px;">Version 1.0 • Ready</p>
+      </div>
+      <button class="btn" onclick="copyText('-- Core Utility v1.0\nprint(\"Loaded Core\")')">Copy</button>
+    </div>
+
+    <div class="script-card">
+      <div>
+        <strong>UI Manager Module</strong>
+        <p style="margin:4px 0;color:#aaa;font-size:13px;">Version 1.2 • Ready</p>
+      </div>
+      <button class="btn" onclick="copyText('-- UI Manager v1.2\nprint(\"Loaded UI\")')">Copy</button>
+    </div>
   </section>
 </main>
+
 <footer>GLOKA © 2026</footer>
+
+<script>
+function copyText(text) {
+  navigator.clipboard.writeText(text);
+  document.getElementById("copyMsg").innerText = "✅ Copied to clipboard!";
+}
+
+function checkKey() {
+  const key = document.getElementById("keyInput").value.trim();
+  const msg = document.getElementById("keyMsg");
+  if (key === "GLOKA") {
+    msg.innerText = "✅ Access Granted!";
+  } else {
+    msg.innerText = "❌ Invalid Key (Try: GLOKA)";
+  }
+}
+</script>
+
 </body>
 </html>
